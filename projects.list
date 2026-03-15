@@ -1,0 +1,3 @@
+# Project registry: <name> <git-remote-url>
+# Used by bin/clone_projects.sh to restore projects on a new machine
+impact_paper  git@github.com:Kurt232/impact_paper.git
