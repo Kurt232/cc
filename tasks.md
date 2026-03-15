@@ -1,7 +1,8 @@
 # Task Queue
 
 ## Pending
-- [ ] 删除 .claude/settings.json 权限方案，改用 container 隔离（Dockerfile + --dangerously-skip-permissions）
+- [ ] 实现胡渊鸣任务生命周期：dev-tasks.json 原子领取、per-task worktree+branch、自动 rebase merge 到 main、symlink 共享、清理
+- [ ] 在 CLAUDE.md 中添加冲突处理规程：rebase 失败处理流程、测试失败处理流程、**不要放弃**原则
 - [ ] 调整初始化设置（new_project.sh、setup.sh 等适配 container 方案）
 - [ ] Write `bin/status.sh` to show all running workers and their project/branch status
 - [ ] Test full flow: `bin/new_project.sh` → edit tasks → `./start.sh` → verify CC completes a task

@@ -3,7 +3,7 @@ set -e
 
 echo "=== Claude Code Pipeline Setup ==="
 
-mkdir -p src scripts .claude
+mkdir -p src scripts
 
 if [ ! -d .git ]; then
     git init
@@ -14,4 +14,4 @@ fi
 [ ! -f tasks.md ] && cp config/tasks.md.template tasks.md
 [ ! -f PROGRESS.md ] && echo "# Progress Log" > PROGRESS.md
 
-echo "Setup complete. Next: run scripts/setup_permissions.sh"
+echo "Setup complete."

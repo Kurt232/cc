@@ -17,11 +17,10 @@ if [ -d "$PROJECT_DIR" ]; then
     exit 1
 fi
 
-mkdir -p "$PROJECT_DIR/.claude"
+mkdir -p "$PROJECT_DIR"
 cp "$REPO_ROOT/config/CLAUDE.md.template" "$PROJECT_DIR/CLAUDE.md"
 cp "$REPO_ROOT/config/tasks.md.template" "$PROJECT_DIR/tasks.md"
 cp "$REPO_ROOT/config/start.sh.template" "$PROJECT_DIR/start.sh"
-cp "$REPO_ROOT/.claude/settings.json" "$PROJECT_DIR/.claude/settings.json"
 chmod +x "$PROJECT_DIR/start.sh"
 echo "# Progress Log" > "$PROJECT_DIR/PROGRESS.md"
 

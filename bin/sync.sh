@@ -1,6 +1,6 @@
 #!/bin/bash
 # Sync shared files from pipeline to all existing projects.
-# - settings.json, start.sh: direct overwrite (fully generic)
+# - start.sh: direct overwrite (fully generic)
 # - CLAUDE.md: copy template in, let CC do intelligent merge
 set -e
 
@@ -12,11 +12,9 @@ for PROJECT_DIR in "$REPO_ROOT"/projects/*/; do
     echo "=== Syncing $PROJECT_NAME ==="
 
     # Direct overwrite: fully generic files
-    mkdir -p "$PROJECT_DIR/.claude"
-    cp "$REPO_ROOT/.claude/settings.json" "$PROJECT_DIR/.claude/settings.json"
     cp "$REPO_ROOT/config/start.sh.template" "$PROJECT_DIR/start.sh"
     chmod +x "$PROJECT_DIR/start.sh"
-    echo "  Copied settings.json, start.sh"
+    echo "  Copied start.sh"
 
     # CLAUDE.md: copy template in, let CC merge
     cp "$REPO_ROOT/config/CLAUDE.md.template" "$PROJECT_DIR/.sync_template"
