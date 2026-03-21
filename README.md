@@ -13,7 +13,6 @@ cc/                        ← this project (the pipeline itself)
 ├── PROGRESS.md
 ├── bin/                   ← global infra tools
 │   ├── new_project.sh     ← clone meta to create a new project
-│   ├── sync.sh            ← sync meta updates to all projects
 │   └── setup.sh
 └── projects/
     ├── meta/              ← skeleton template (all projects descend from this)
