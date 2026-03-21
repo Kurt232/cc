@@ -13,6 +13,19 @@
 - Removed `{scripts,config,.claude,src}` artifact directory (literal braces from failed mkdir)
 - Lesson: the key architectural insight is self-hosting — the pipeline IS a project, templates are extracted from itself
 
+## 2026-03-21 (4)
+
+- **Task**: 调研通过邮件、Lark、微信接收任务并反馈结果的可行性
+- **做了什么**: 对三个通道（飞书、微信生态的4条路线、邮件）做了全面调研，输出 `docs/research-messaging-integration.md`
+- **关键结论**:
+  - **飞书最优**: WebSocket 长连接无需公网服务器，5 分钟出 demo，完全免费，合规无风险
+  - **邮件次优**: IMAP IDLE 准实时，零成本，但用户体验不如 IM
+  - **企业微信可选**: 免费合规，但需公网服务器，用户需装企业微信 App
+  - **个人微信 Hook 不可用**: 封号率 >80%，腾讯 2025 年封号力度加大 37%
+  - **微信公众号不推荐**: 48h 客服消息窗口期是致命限制
+- **Commit ID**: (pending)
+- **如何避免**: 技术选型调研应优先关注合规性和可持续性，而非功能丰富度；个人微信 Hook 方案永远不要用于生产
+
 ## 2026-03-21 (3)
 
 - **Task**: 单次任务在 container 中设置超时（默认 5 分钟）

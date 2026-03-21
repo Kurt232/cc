@@ -8,3 +8,4 @@
 - [x] Create `bin/new_project.sh` to bootstrap projects from config/ templates
 - [x] Create `config/start.sh.template`
 - [x] Self-hosting: root has same shape as sub-projects (start.sh + CLAUDE.md + TASKS.md + PROGRESS.md)
+- [x] 调研：通过邮件、Lark、微信接收任务并反馈结果的可行性，输出调研报告 (docs/research-messaging-integration.md)
