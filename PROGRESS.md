@@ -13,15 +13,6 @@
 - Removed `{scripts,config,.claude,src}` artifact directory (literal braces from failed mkdir)
 - Lesson: the key architectural insight is self-hosting — the pipeline IS a project, templates are extracted from itself
 
-## 2026-03-21 (4)
-
-- **Task**: 更新设置每次任务执行完 git 记录时，需要先和 remote 同步，rebase 后，解决冲突再提交
-- **做了什么**: 在 root `CLAUDE.md` 和 `projects/meta/CLAUDE.md` 的 workflow 中新增 step 7：`git fetch origin && git rebase origin/main`，冲突解决后 `git push origin HEAD`；无 remote 或 push 失败时跳过
-- **Commit ID**: 4a79c9d (root), f57e66f (meta)
-- **遇到的问题**: `projects/meta/` 是独立 git repo，被 root `.gitignore` 的 `projects/*/` 规则忽略，`git add -f` 无法跨 repo 添加文件
-- **如何解决**: 分别在 root repo 和 meta repo 各自提交
-- **如何避免**: 记住 `projects/meta/` 是独立 git repo，改动需要在两个 repo 分别 commit
-
 ## 2026-03-21 (3)
 
 - **Task**: 单次任务在 container 中设置超时（默认 5 分钟）
