@@ -19,7 +19,7 @@
 - **做了什么**: 在 root `Dockerfile` 和 `projects/meta/Dockerfile` 中：
   - 用 `COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/` 直接从官方镜像复制 uv 二进制，无需 pip
   - apt 中新增 `python3 python3-venv`（uv 创建 venv 所需）
-- **Commit ID**: TBD（见下一条）
+- **Commit ID**: bb0ce04
 - **如何避免**: 改 Dockerfile 时两处（root + meta）必须同步，否则新项目和 root 行为不一致
 
 ## 2026-03-21
