@@ -1,0 +1,11 @@
+[project]
+name = "lark-bot"
+version = "0.1.0"
+description = "Lark (Feishu) bot for receiving tasks and sending results via WebSocket"
+requires-python = ">=3.10"
+dependencies = [
+    "lark-oapi>=1.4.0",
+]
+
+[project.scripts]
+lark-bot = "bot:main"

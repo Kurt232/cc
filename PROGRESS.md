@@ -13,6 +13,32 @@
 - Removed `{scripts,config,.claude,src}` artifact directory (literal braces from failed mkdir)
 - Lesson: the key architectural insight is self-hosting — the pipeline IS a project, templates are extracted from itself
 
+## 2026-03-21 (6)
+
+- **Task**: 编写飞书机器人 Quickstart 文档
+- **做了什么**: 创建 `docs/lark-bot-quickstart.md`，覆盖完整流程：
+  - 飞书企业账号注册（免费）
+  - 开放平台创建自建应用、启用机器人能力
+  - 权限配置（`im:message`, `im:message.receive_v1`）
+  - 事件订阅（长连接模式 + `im.message.receive_v1`）
+  - 环境变量配置、uv/pip 两种安装方式
+  - 测试方法、常见问题排查、Docker 运行方式
+- **Commit ID**: (pending)
+
+## 2026-03-21 (5)
+
+- **Task**: 实现飞书机器人消息通道（WebSocket 长连接）
+- **做了什么**: 创建 `lark_bot/` 目录，包含：
+  - `bot.py` — 主程序，使用 `lark-oapi` SDK 的 WebSocket 客户端接收消息，子线程执行任务，reply API 回复结果
+  - `pyproject.toml` — 项目配置和依赖声明
+  - `.env.example` — 环境变量模板
+- **设计决策**:
+  - 用 `TASK_COMMAND` 环境变量实现可插拔的任务执行器，默认 echo，可改为 `./start.sh`
+  - 任务在子线程中运行，不阻塞 WebSocket 消息接收
+  - 长消息自动截断到 4000 字符以适配飞书限制
+- **Commit ID**: (pending)
+- **如何避免**: lark-oapi SDK 的 EventDispatcherHandler 第一个参数是 encryption_key，第二个是 verification_token，WebSocket 模式下都留空字符串即可
+
 ## 2026-03-21 (4)
 
 - **Task**: 调研通过邮件、Lark、微信接收任务并反馈结果的可行性

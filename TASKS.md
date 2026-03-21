@@ -9,3 +9,5 @@
 - [x] Create `config/start.sh.template`
 - [x] Self-hosting: root has same shape as sub-projects (start.sh + CLAUDE.md + TASKS.md + PROGRESS.md)
 - [x] 调研：通过邮件、Lark、微信接收任务并反馈结果的可行性，输出调研报告 (docs/research-messaging-integration.md)
+- [x] 实现飞书机器人消息通道：使用 Python SDK + WebSocket 长连接，接收用户消息并回传结果（参考 docs/research-messaging-integration.md 第一阶段方案）
+- [x] 编写飞书机器人 Quickstart 文档：包括飞书企业账号注册、自建应用创建、机器人配置、环境变量设置、启动运行的完整步骤
