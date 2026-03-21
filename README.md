@@ -1,6 +1,6 @@
 # Claude Code Pipeline
 
-An agentic coding pipeline that is self-hosting: this repo uses the same structure it provides to its sub-projects. Every project (including this one) has the same shape: `start.sh` + `CLAUDE.md` + `tasks.md` + `PROGRESS.md`. The skeleton lives in `projects/meta/` — new projects are cloned from it, and updates propagate via `git rebase`.
+An agentic coding pipeline that is self-hosting: this repo uses the same structure it provides to its sub-projects. Every project (including this one) has the same shape: `start.sh` + `CLAUDE.md` + `TASKS.md` + `PROGRESS.md`. The skeleton lives in `projects/meta/` — new projects are cloned from it, and updates propagate via `git rebase`.
 
 ## Repo Structure
 ```
@@ -9,7 +9,7 @@ cc/                        ← this project (the pipeline itself)
 ├── Dockerfile             ← Docker build for cc itself
 ├── CLAUDE.md              ← shared rules (from meta, rebase-safe)
 ├── README.md              ← project-specific docs (this file)
-├── tasks.md
+├── TASKS.md
 ├── PROGRESS.md
 ├── bin/                   ← global infra tools
 │   └── new_project.sh     ← clone meta to create a new project
@@ -91,7 +91,7 @@ git rebase main && git checkout main && git merge --ff-only <worker-branch>
 
 ### Worktree Shared Files
 Workers in parallel mode use symlinks to share state:
-- `tasks.md` (task queue, with file lock)
+- `TASKS.md` (task queue, with file lock)
 - `api-key.json` (API keys)
 
 **PROGRESS.md must NOT be symlinked.** Each worktree writes directly to the main repo's PROGRESS.md via absolute path or `git -C`.

@@ -21,4 +21,4 @@
 - [x] Restructure: `scripts/` → `bin/` (infra) + `start.sh` (per-project entry point)
 - [x] Create `bin/new_project.sh` to bootstrap projects from config/ templates
 - [x] Create `config/start.sh.template`
-- [x] Self-hosting: root has same shape as sub-projects (start.sh + CLAUDE.md + tasks.md + PROGRESS.md)
+- [x] Self-hosting: root has same shape as sub-projects (start.sh + CLAUDE.md + TASKS.md + PROGRESS.md)

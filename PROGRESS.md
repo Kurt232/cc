@@ -9,7 +9,7 @@
   - Created `start.sh` at root as the CC entry point — same role as in sub-projects
   - Created `config/start.sh.template` so new projects get the same entry point
   - Created `bin/new_project.sh` to bootstrap projects from templates
-  - Root now has identical shape to sub-projects: start.sh + CLAUDE.md + tasks.md + PROGRESS.md
+  - Root now has identical shape to sub-projects: start.sh + CLAUDE.md + TASKS.md + PROGRESS.md
 - Removed `{scripts,config,.claude,src}` artifact directory (literal braces from failed mkdir)
 - Lesson: the key architectural insight is self-hosting — the pipeline IS a project, templates are extracted from itself
 
