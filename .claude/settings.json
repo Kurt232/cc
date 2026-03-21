@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(../**)",
+      "Edit(../**)",
+      "Write(../**)",
+      "Read(~/**)",
+      "Edit(~/**)",
+      "Write(~/**)",
+      "Read(/**)",
+      "Edit(/**)",
+      "Write(/**)",
+      "Bash(rm -rf /)",
+      "Bash(rm -rf ~*)",
+      "Bash(rm -rf ../*)",
+      "Bash(rm -rf .)",
+      "Bash(cd ~*)",
+      "Bash(cd /*)",
+      "Bash(cd ../*)"
+    ]
+  }
+}

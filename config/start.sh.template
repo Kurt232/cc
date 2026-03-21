@@ -1,0 +1,47 @@
+#!/bin/bash
+# Entry point: launch Claude Code for this project
+set -e
+
+PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
+cd "$PROJECT_DIR"
+
+NUM_WORKERS=${NUM_WORKERS:-1}
+
+if [ "$NUM_WORKERS" -eq 1 ]; then
+    if [ -n "$1" ]; then
+        claude -p "$1"
+    else
+        claude
+    fi
+else
+    mkdir -p "$HOME/claude-logs"
+
+    for i in $(seq 1 $NUM_WORKERS); do
+        WORKER_DIR="$PROJECT_DIR/../claude-worker-$(basename "$PROJECT_DIR")-$i"
+        BRANCH="worker-$(basename "$PROJECT_DIR")-$i"
+
+        if [ ! -d "$WORKER_DIR" ]; then
+            git worktree add -b "$BRANCH" "$WORKER_DIR" HEAD
+            echo "Created worktree: $WORKER_DIR (branch: $BRANCH)"
+        fi
+
+        tmux kill-session -t "cc-$(basename "$PROJECT_DIR")-$i" 2>/dev/null || true
+
+        tmux new-session -d -s "cc-$(basename "$PROJECT_DIR")-$i" bash -c "
+            cd $WORKER_DIR
+            while true; do
+                echo \"[\$(date '+%Y-%m-%d %H:%M:%S')] Worker $i starting...\"
+                claude -p 'Read CLAUDE.md. Pick one unchecked task from tasks.md, complete it, update PROGRESS.md, commit, and exit.' \
+                    2>&1 | tee -a $HOME/claude-logs/$(basename $PROJECT_DIR)-worker-$i.log
+                echo \"[\$(date '+%Y-%m-%d %H:%M:%S')] Worker $i done. Sleeping 15s...\"
+                sleep 15
+            done
+        "
+        echo "Worker $i started (tmux: cc-$(basename "$PROJECT_DIR")-$i)"
+    done
+
+    echo ""
+    echo "=== $NUM_WORKERS workers running for $(basename "$PROJECT_DIR") ==="
+    echo "  tmux ls                        — list sessions"
+    echo "  tmux attach -t cc-$(basename "$PROJECT_DIR")-1  — view worker 1"
+fi
