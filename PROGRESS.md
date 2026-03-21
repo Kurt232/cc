@@ -13,6 +13,15 @@
 - Removed `{scripts,config,.claude,src}` artifact directory (literal braces from failed mkdir)
 - Lesson: the key architectural insight is self-hosting — the pipeline IS a project, templates are extracted from itself
 
+## 2026-03-21 (2)
+
+- **Task**: container 中使用 uv 来管理 Python 环境
+- **做了什么**: 在 root `Dockerfile` 和 `projects/meta/Dockerfile` 中：
+  - 用 `COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/` 直接从官方镜像复制 uv 二进制，无需 pip
+  - apt 中新增 `python3 python3-venv`（uv 创建 venv 所需）
+- **Commit ID**: TBD（见下一条）
+- **如何避免**: 改 Dockerfile 时两处（root + meta）必须同步，否则新项目和 root 行为不一致
+
 ## 2026-03-21
 - **Task**: `start.sh` 改为默认使用 container 方案
 - **做了什么**: 在 `start.sh` 和 `projects/meta/start.sh` 中将 `DOCKER` 默认值改为 `1`（`DOCKER=${DOCKER:-1}`），并将 Path B 的检查条件从 `${DOCKER:-}` 改为 `${DOCKER}`，Path C 注释更新为 `DOCKER=0` 退出 docker 的说明
