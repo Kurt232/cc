@@ -67,6 +67,21 @@ MODEL=opus EFFORT=high ./start.sh "…"
 
 交互模式不受超时限制。
 
+每次 `./start.sh` 自动创建独立的 git worktree 和 branch，多开即多 worker，互不干扰：
+```bash
+# 终端 1
+./start.sh "implement feature A"
+# 终端 2（同时）
+./start.sh "fix bug B"
+# 终端 3（同时）
+MODEL=opus ./start.sh "design new architecture"
+```
+
+完成后在 worker branch 上合并回 main：
+```bash
+git rebase main && git checkout main && git merge --ff-only <worker-branch>
+```
+
 默认走 Docker 容器（`compose.yml`）。首次使用需交互登录：`./start.sh`
 
 ### Meta Repo
