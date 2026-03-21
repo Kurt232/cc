@@ -13,6 +13,17 @@
 - Removed `{scripts,config,.claude,src}` artifact directory (literal braces from failed mkdir)
 - Lesson: the key architectural insight is self-hosting — the pipeline IS a project, templates are extracted from itself
 
+## 2026-03-21 (3)
+
+- **Task**: 单次任务在 container 中设置超时（默认 5 分钟）
+- **做了什么**: 在 root `start.sh` 和 `projects/meta/start.sh` 的 Path A（容器内）中：
+  - 用 `timeout $TIMEOUT` 包裹 `claude -p` 调用，默认 300 秒
+  - `compose.yml` 和 `docker run` 都传递 `TIMEOUT` 环境变量
+  - 交互模式不受影响
+  - 同时将 root `start.sh` 简化为使用 `compose.yml`（`docker compose run`）
+- **Commit ID**: d8fe5a8
+- **如何避免**: 改 start.sh 时两处（root + meta）必须同步超时逻辑；环境变量需要在 compose.yml 和 docker run 两处都传递
+
 ## 2026-03-21 (2)
 
 - **Task**: container 中使用 uv 来管理 Python 环境
