@@ -8,7 +8,7 @@
 - [ ] Test full flow: `bin/new_project.sh` → edit tasks → `./start.sh` → verify CC completes a task
 
 ## Pending
-- [ ] @start.sh 改为默认使用 container 方案
+- [x] @start.sh 改为默认使用 container 方案
 - [ ] container 中使用 uv 来管理python环境
 - [ ] 单次任务在container中需要设置超时, e.g. 5分钟
 - [ ] 更新设置每次任务执行完git 记录时，需要先和remote同步，rebase后，解决冲突再提交
