@@ -23,7 +23,7 @@
   - 事件订阅（长连接模式 + `im.message.receive_v1`）
   - 环境变量配置、uv/pip 两种安装方式
   - 测试方法、常见问题排查、Docker 运行方式
-- **Commit ID**: (pending)
+- **Commit ID**: a675a99
 
 ## 2026-03-21 (5)
 
@@ -36,7 +36,7 @@
   - 用 `TASK_COMMAND` 环境变量实现可插拔的任务执行器，默认 echo，可改为 `./start.sh`
   - 任务在子线程中运行，不阻塞 WebSocket 消息接收
   - 长消息自动截断到 4000 字符以适配飞书限制
-- **Commit ID**: (pending)
+- **Commit ID**: bbf7a63
 - **如何避免**: lark-oapi SDK 的 EventDispatcherHandler 第一个参数是 encryption_key，第二个是 verification_token，WebSocket 模式下都留空字符串即可
 
 ## 2026-03-21 (4)
