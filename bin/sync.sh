@@ -16,6 +16,9 @@ for PROJECT_DIR in "$REPO_ROOT"/projects/*/; do
     chmod +x "$PROJECT_DIR/start.sh"
     echo "  Copied start.sh"
 
+    cp "$REPO_ROOT/config/Dockerfile.template" "$PROJECT_DIR/Dockerfile"
+    echo "  Copied Dockerfile"
+
     # CLAUDE.md: copy template in, let CC merge
     cp "$REPO_ROOT/config/CLAUDE.md.template" "$PROJECT_DIR/.sync_template"
     echo "  Copied CLAUDE.md template → .sync_template"

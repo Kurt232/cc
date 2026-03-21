@@ -22,6 +22,7 @@ cp "$REPO_ROOT/config/CLAUDE.md.template" "$PROJECT_DIR/CLAUDE.md"
 cp "$REPO_ROOT/config/tasks.md.template" "$PROJECT_DIR/tasks.md"
 cp "$REPO_ROOT/config/start.sh.template" "$PROJECT_DIR/start.sh"
 chmod +x "$PROJECT_DIR/start.sh"
+cp "$REPO_ROOT/config/Dockerfile.template" "$PROJECT_DIR/Dockerfile"
 echo "# Progress Log" > "$PROJECT_DIR/PROGRESS.md"
 
 # Initialize as independent git repo
