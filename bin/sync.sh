@@ -1,37 +1,35 @@
 #!/bin/bash
-# Sync shared files from pipeline to all existing projects.
-# - start.sh: direct overwrite (fully generic)
-# - CLAUDE.md: copy template in, let CC do intelligent merge
+# Sync skeleton updates from meta repo to all projects via git merge
 set -e
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+META_DIR="$REPO_ROOT/projects/meta"
+
+if [ ! -d "$META_DIR/.git" ]; then
+    echo "Error: meta repo not found at $META_DIR"
+    exit 1
+fi
+
+# Pull latest meta (in case it has a remote)
+(cd "$META_DIR" && git pull 2>/dev/null || true)
 
 for PROJECT_DIR in "$REPO_ROOT"/projects/*/; do
     [ ! -d "$PROJECT_DIR/.git" ] && continue
     PROJECT_NAME="$(basename "$PROJECT_DIR")"
+    [ "$PROJECT_NAME" = "meta" ] && continue
+
     echo "=== Syncing $PROJECT_NAME ==="
+    cd "$PROJECT_DIR"
 
-    # Direct overwrite: fully generic files
-    cp "$REPO_ROOT/config/start.sh.template" "$PROJECT_DIR/start.sh"
-    chmod +x "$PROJECT_DIR/start.sh"
-    echo "  Copied start.sh"
+    # Ensure meta remote exists
+    git remote get-url meta &>/dev/null || git remote add meta "$META_DIR"
+    git fetch meta
 
-    cp "$REPO_ROOT/config/Dockerfile.template" "$PROJECT_DIR/Dockerfile"
-    echo "  Copied Dockerfile"
-
-    # CLAUDE.md: copy template in, let CC merge
-    cp "$REPO_ROOT/config/CLAUDE.md.template" "$PROJECT_DIR/.sync_template"
-    echo "  Copied CLAUDE.md template → .sync_template"
-
-    (
-        cd "$PROJECT_DIR"
-        claude -p "Read .sync_template (the latest shared template) and your current CLAUDE.md. \
-Update the shared sections in CLAUDE.md (Workflow, Commit Format, Rules) to match the template, \
-while keeping all project-specific sections (project description, Tech Stack, Architecture, Known Issues) unchanged. \
-Then delete .sync_template. Commit with message 'sync: update shared sections from pipeline template'."
-    )
-
-    echo "  Done: $PROJECT_NAME"
+    if git merge meta/main --no-edit; then
+        echo "  Merged OK"
+    else
+        echo "  CONFLICT — resolve manually in $PROJECT_DIR"
+    fi
     echo ""
 done
 

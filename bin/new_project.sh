@@ -1,5 +1,5 @@
 #!/bin/bash
-# Create a new project from templates (as its own git repo)
+# Create a new project by cloning the meta repo
 set -e
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -17,24 +17,18 @@ if [ -d "$PROJECT_DIR" ]; then
     exit 1
 fi
 
-mkdir -p "$PROJECT_DIR"
-cp "$REPO_ROOT/config/CLAUDE.md.template" "$PROJECT_DIR/CLAUDE.md"
-cp "$REPO_ROOT/config/tasks.md.template" "$PROJECT_DIR/tasks.md"
-cp "$REPO_ROOT/config/start.sh.template" "$PROJECT_DIR/start.sh"
-chmod +x "$PROJECT_DIR/start.sh"
-cp "$REPO_ROOT/config/Dockerfile.template" "$PROJECT_DIR/Dockerfile"
-echo "# Progress Log" > "$PROJECT_DIR/PROGRESS.md"
+META_DIR="$REPO_ROOT/projects/meta"
 
-# Initialize as independent git repo
+if [ ! -d "$META_DIR/.git" ]; then
+    echo "Error: meta repo not found at $META_DIR"
+    exit 1
+fi
+
+git clone "$META_DIR" "$PROJECT_DIR"
 cd "$PROJECT_DIR"
-git init
-git add -A
-git commit -m "init: bootstrap from pipeline template"
+git remote rename origin meta
 
 echo ""
-echo "Created project: $PROJECT_DIR (independent git repo)"
-echo "  1. Edit CLAUDE.md — describe your project"
-echo "  2. Edit tasks.md  — add your tasks"
-echo "  3. ./start.sh     — launch Claude Code"
-echo ""
-echo "Optional: git remote add origin git@github.com:YOU/$PROJECT_NAME.git"
+echo "Created project: $PROJECT_DIR (cloned from meta)"
+echo "  To pull skeleton updates: git fetch meta && git merge meta/main"
+echo "  To add GitHub remote:     git remote add origin git@github.com:YOU/$PROJECT_NAME.git"
