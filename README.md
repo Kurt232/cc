@@ -12,8 +12,7 @@ cc/                        ← this project (the pipeline itself)
 ├── tasks.md
 ├── PROGRESS.md
 ├── bin/                   ← global infra tools
-│   ├── new_project.sh     ← clone meta to create a new project
-│   └── setup.sh
+│   └── new_project.sh     ← clone meta to create a new project
 └── projects/
     ├── meta/              ← skeleton template (all projects descend from this)
     │   ├── start.sh
