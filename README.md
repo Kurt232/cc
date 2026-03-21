@@ -85,9 +85,16 @@ git rebase main && git checkout main && git merge --ff-only <worker-branch>
 默认走 Docker 容器（`compose.yml`）。首次使用需交互登录：`./start.sh`
 
 ### Meta Repo
-- `bin/new_project.sh <name>` clones `projects/meta/` → `projects/<name>/` with `meta` remote
-- **Skeleton 更新流程**：先改 `projects/meta/` → 各项目 `git fetch meta && git rebase meta/main`
-- cc 的历史已 rebase 到 meta 上 — `meta/main` 是 cc 历史的 root ancestor
+
+**创建新项目（必须用脚本，禁止手动 mkdir）**：
+```bash
+bin/new_project.sh <name>
+# → 从 meta clone 到 projects/<name>/，自动携带 start.sh Dockerfile compose.yml 等骨架
+```
+
+**Skeleton 更新流程**：先改 `projects/meta/` → 各项目 `git fetch meta && git rebase meta/main`
+
+cc 的历史已 rebase 到 meta 上 — `meta/main` 是 cc 历史的 root ancestor
 
 ### Worktree Shared Files
 Workers in parallel mode use symlinks to share state:
