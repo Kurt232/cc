@@ -32,12 +32,42 @@ cc/                        ← this project (the pipeline itself)
 ## Architecture
 
 ### start.sh
-Every project (root included) has `start.sh` as its CC entry point. Three paths:
-- Default: `./start.sh` (interactive) or `NUM_WORKERS=3 ./start.sh` (parallel via worktrees + tmux)
-- Docker: `DOCKER=1 ./start.sh` — builds image, runs container with volume-mounted project
-- In-container: `CC_IN_CONTAINER=1` (set by Dockerfile) — runs `claude --dangerously-skip-permissions`
-- `DOCKER=1 NUM_WORKERS=3 ./start.sh` — host creates worktrees, each worker runs in its own container
-- API key via `-e ANTHROPIC_API_KEY` or `--env-file .env`
+
+```bash
+./start.sh                              # 交互模式
+./start.sh "do something"               # 单次任务
+MODEL=sonnet EFFORT=low ./start.sh "…"  # 指定 model 和 effort
+MODEL=opus EFFORT=high ./start.sh "…"
+```
+
+**Model 选项**（`MODEL=`）：
+
+| 值 | 模型 | 适用场景 |
+|---|---|---|
+| `opus` | Claude Opus 4.6 | 复杂任务、架构设计 |
+| `sonnet` | Claude Sonnet 4.6 | 日常开发（默认） |
+| `haiku` | Claude Haiku 4.5 | 简单任务、快速迭代 |
+
+**Effort 选项**（`EFFORT=`）：
+
+| 值 | 说明 |
+|---|---|
+| `low` | 快速响应，少思考 |
+| `medium` | 平衡速度和质量 |
+| `high` | 深度思考，适合复杂问题 |
+| `max` | 最大深度思考 |
+
+**Timeout 选项**（`TIMEOUT=`，仅单次任务生效）：
+
+| 值 | 说明 |
+|---|---|
+| `300` | 默认 5 分钟超时 |
+| `600` | 10 分钟 |
+| 自定义秒数 | 任意正整数 |
+
+交互模式不受超时限制。
+
+默认走 Docker 容器（`compose.yml`）。首次使用需交互登录：`./start.sh`
 
 ### Meta Repo
 - `bin/new_project.sh <name>` clones `projects/meta/` → `projects/<name>/` with `meta` remote
