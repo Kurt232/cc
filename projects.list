@@ -2,3 +2,4 @@
 # Used by bin/clone_projects.sh to restore projects on a new machine
 meta          git@github.com:Kurt232/cc-meta.git
 impact_paper  git@github.com:Kurt232/impact_paper.git
+lark_bot      local

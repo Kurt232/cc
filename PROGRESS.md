@@ -28,7 +28,7 @@
 ## 2026-03-21 (5)
 
 - **Task**: 实现飞书机器人消息通道（WebSocket 长连接）
-- **做了什么**: 创建 `lark_bot/` 目录，包含：
+- **做了什么**: 创建 `lark_bot/` 目录（后迁移至 `projects/lark_bot/`），包含：
   - `bot.py` — 主程序，使用 `lark-oapi` SDK 的 WebSocket 客户端接收消息，子线程执行任务，reply API 回复结果
   - `pyproject.toml` — 项目配置和依赖声明
   - `.env.example` — 环境变量模板

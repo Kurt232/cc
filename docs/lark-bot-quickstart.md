@@ -63,7 +63,7 @@
 ## 第三步：配置环境变量
 
 ```bash
-cd lark_bot
+cd projects/lark_bot
 cp .env.example .env
 ```
 
@@ -90,7 +90,7 @@ TASK_COMMAND=echo
 **使用 uv（推荐）：**
 
 ```bash
-cd lark_bot
+cd projects/lark_bot
 uv run bot.py
 ```
 
@@ -99,7 +99,7 @@ uv 会自动创建虚拟环境并安装依赖。
 **使用 pip：**
 
 ```bash
-cd lark_bot
+cd projects/lark_bot
 python -m venv .venv
 source .venv/bin/activate
 pip install lark-oapi
@@ -150,7 +150,7 @@ uv run bot.py
 ### Q: 如何在 Docker 中运行？
 
 ```bash
-cd lark_bot
+cd projects/lark_bot
 docker run --rm -it \
   -e LARK_APP_ID=cli_xxxx \
   -e LARK_APP_SECRET=xxxx \
