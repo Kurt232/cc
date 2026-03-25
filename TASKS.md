@@ -9,3 +9,4 @@
 - [x] Create `config/start.sh.template`
 - [x] Self-hosting: root has same shape as sub-projects (start.sh + CLAUDE.md + TASKS.md + PROGRESS.md)
 - [ ] im_bot: 邮件机器人 — 通过 IMAP IDLE 监听邮箱，解析邮件为任务，执行后 SMTP 回复结果（参考 docs/research-messaging-integration.md 邮件方案）
+- [x] 给定一个git仓库（或普通目录），自动兼容该仓库 → `bin/add_project.sh`

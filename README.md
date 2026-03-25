@@ -12,7 +12,8 @@ cc/                        ← this project (the pipeline itself)
 ├── TASKS.md
 ├── PROGRESS.md
 ├── bin/                   ← global infra tools
-│   └── new_project.sh     ← clone meta to create a new project
+│   ├── new_project.sh     ← clone meta to create a new project
+│   └── add_project.sh     ← merge meta into an existing project
 └── projects/
     ├── meta/              ← skeleton template (all projects descend from this)
     │   ├── start.sh
@@ -92,7 +93,14 @@ bin/new_project.sh <name>
 # → 从 meta clone 到 projects/<name>/，自动携带 start.sh Dockerfile compose.yml 等骨架
 ```
 
-**Skeleton 更新流程**：先改 `projects/meta/` → 各项目 `git fetch meta && git rebase meta/main`
+**导入已有项目**：
+```bash
+# 把已有目录（有无 git 均可）merge 进 cc-meta 骨架
+bin/add_project.sh <name>
+# → 无 git 时自动 git init + commit，然后 merge meta/main
+```
+
+**Skeleton 更新流程**：先改 `projects/meta/` → 各项目 `git fetch meta && git merge meta/main`
 
 cc 的历史已 rebase 到 meta 上 — `meta/main` 是 cc 历史的 root ancestor
 
