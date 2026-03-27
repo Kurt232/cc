@@ -1,5 +1,16 @@
 # Progress Log
 
+## 2026-03-25
+
+- **Task**: 给定一个 git 仓库（或普通目录），自动兼容该仓库
+- **做了什么**: 创建 `bin/add_project.sh`，与 `new_project.sh` 互补：
+  - 有 `.git` → 直接 add remote meta + merge
+  - 无 `.git` → 先 `git init` + commit 所有文件，再 merge meta
+  - 都用 `--allow-unrelated-histories` 合并
+  - 更新了 README.md（repo structure + 使用说明）和 TASKS.md
+- **Commit ID**: 8e6df93
+- **教训**: `new_project.sh` 是从 meta clone（空项目），`add_project.sh` 是把 meta merge 进已有项目（非空项目）。两条路径最终状态一致：都有 meta remote，都能 `git fetch meta && git merge meta/main` 拉更新。
+
 ## 2026-03-15
 - Initialized repo structure: scripts/, config/, .claude/settings.json
 - Wrote README.md based on 胡渊鸣's article
